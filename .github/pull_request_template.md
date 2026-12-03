@@ -1,6 +1,7 @@
-## 模組投稿
+## 模組投稿（邀請制）
 
-> 外部 PR 只能送 `experimental`；維護者審核後才會改 `reviewed`／`official`。
+> 本市場目前採邀請制，只接受維護者主動邀請的作者投稿；未受邀的 PR 會直接關閉。
+> 受邀作者的 PR 只能送 `experimental`；維護者審核後才會改 `reviewed`／`official`。
 > 模組作者自己 repo 的 PR 由作者自行管理，不在本 PR 處理。
 
 - 模組代碼（value）：
@@ -11,8 +12,9 @@
 - 這次變更的集合（dataCollections）：
 - 是否使用掛勾（公告／行事曆）：
 
-## 投稿者確認
+## 受邀作者確認
 
+- [ ] 我是維護者主動邀請的投稿作者（未受邀請先開 issue 詢問，不要直接送 PR）。
 - [ ] 這個 PR 的 `status` 是 `experimental`（fork PR 不可自行標成 official／reviewed）。
 - [ ] 我已在自己的 repo 留下對應的版本 tag 或 commit，可供維護者審核。
 - [ ] 我了解 `experimental` 不建議在正式環境安裝；審核通過後才會標為 `reviewed`。

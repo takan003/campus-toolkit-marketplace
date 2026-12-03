@@ -15,14 +15,15 @@ The host app reads the marketplace index and installs modules from the listed do
 ## Governance
 
 - The host app (`campus-toolkit`) is **closed maintenance**: only the trusted team can open/merge PRs. Everyone else forks the host and syncs upstream.
-- This marketplace uses a **PR review model**: external authors may submit a fork PR, but it must stay `experimental` until a maintainer reviews it and promotes it to `reviewed`／`official`.
+- This marketplace is **invitation-only**: only authors invited by the maintainer may submit a fork PR. Unsolicited PRs are closed without review. To request an invitation, open an issue describing your module first; an invitation is not guaranteed.
+- Invited submissions use a **PR review model**: the PR must stay `experimental` until a maintainer reviews it and promotes it to `reviewed`／`official`.
 - A module author's own repository follows the author's own PR/review policy; that is outside this marketplace's governance.
 - Modules placed directly into a fork's `src/modules` are local modules and are not governed by this marketplace.
 
 ## Planning docs
 
 - [模組開發與發布指南（精簡版）](./模組開發與發布指南.md) — module developers start here; full guide: `takan003/campus-toolkit` → `docs/選用功能模組開發者指南.md`
-- [模組投稿與審核流程（B+）](./docs/投稿與審核流程.md)
+- [模組投稿與審核流程（B+，邀請制）](./docs/投稿與審核流程.md)
 - [外部模組市集架設規劃書](./MARKETPLACE-PLAN.md)
 - [主題市集規劃書](./主題市集規劃書.md)
 - [模組市集精進方案規劃書（V2）](./模組市集精進方案規劃書.md)
