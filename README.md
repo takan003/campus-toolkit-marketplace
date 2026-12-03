@@ -22,6 +22,7 @@ The host app reads the marketplace index and installs modules from the listed do
 
 ## Planning docs
 
+- [功能模組開發指南（人類作者＋AI Agent）](./功能模組開發指南.md) — 從零開始的準備步驟、完整契約、AI 規則與可直接複製的 `AGENTS.md` 範例
 - [模組開發與發布指南（精簡版）](./模組開發與發布指南.md) — module developers start here; full guide: `takan003/campus-toolkit` → `docs/選用功能模組開發者指南.md`
 - [模組投稿與審核流程（B+，邀請制）](./docs/投稿與審核流程.md)
 - [外部模組市集架設規劃書](./MARKETPLACE-PLAN.md)
