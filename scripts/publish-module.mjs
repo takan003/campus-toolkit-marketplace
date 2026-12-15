@@ -58,6 +58,15 @@ function git(args, options = {}) {
   return run("git", args, options);
 }
 
+/** main 受 branch protection 保護：--push 只能在其他分支使用（push 分支後開 PR） */
+function assertPushBranchAllowed() {
+  const branch = (git(["rev-parse", "--abbrev-ref", "HEAD"]).stdout || "").trim();
+  if (!branch || branch === "main" || branch === "HEAD") {
+    fail("main 受 branch protection 保護，不可直接 push；請先建立分支、在分支上執行，push 分支後開 PR 等 CI 綠燈再合併");
+  }
+  return branch;
+}
+
 /** 找宿主 module-check（優先用 A，其次 SDK）；找不到就要求 --skip-check */
 function resolveModuleChecker() {
   const candidates = [
@@ -165,6 +174,7 @@ function parseArgs(argv) {
           "  --dry-run       只做檢查與暫存 zip，不寫入 index／release／commit",
           "  --skip-check    跳過 module-check（不建議）",
           "  --sign-key      作者用自己的 ed25519 私鑰對 release zip 簽章並寫入 signature／publicKey",
+          "  --push          僅能在非 main 分支使用（main 受 branch protection 保護，push 分支後請開 PR 等 CI 綠燈）",
         ].join("\n")
       );
       process.exit(0);
@@ -184,6 +194,7 @@ function parseArgs(argv) {
 }
 
 const options = parseArgs(process.argv.slice(2));
+const pushBranch = options.push ? assertPushBranchAllowed() : null;
 const moduleDir = path.resolve(process.cwd(), options.modulePath);
 const manifestPath = path.join(moduleDir, "module.json");
 if (!fs.existsSync(manifestPath)) {
@@ -387,7 +398,7 @@ if (options.commit) {
   }
   if (options.push) {
     git(["push"]);
-    console.log("[publish] 已 push。");
+    console.log(`[publish] 已 push 分支 ${pushBranch}；請開 PR 並等 CI 綠燈後合併（main 受 branch protection 保護）。`);
   }
 }
 
