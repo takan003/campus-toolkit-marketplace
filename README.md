@@ -25,6 +25,7 @@ The host app reads the marketplace index and installs modules from the listed do
 - [模組起始模板](https://github.com/takan003/campus-toolkit-module-template) — 按 **Use this template** 建立自己的模組 repo（骨架、`module.json`、`AGENTS.md`、Hello 頁面與 API 都已放好）
 - [功能模組開發指南（人類作者＋AI Agent）](./功能模組開發指南.md) — 從零開始的準備步驟、完整契約、AI 規則與可直接複製的 `AGENTS.md` 範例
 - [模組開發與發布指南（精簡版）](./模組開發與發布指南.md) — module developers start here; full guide: `takan003/campus-toolkit` → `docs/選用功能模組開發者指南.md`
+- [投稿快速上手（作者與維護者）](./docs/投稿快速上手.md) — 5 步投稿流程、維護者分支＋PR 操作、可直接複製的邀請回覆與常見反問
 - [模組投稿與審核流程（B+，公開招募＋邀請審核）](./docs/投稿與審核流程.md)
 - [公開邀請前就緒檢查](https://github.com/takan003/campus-toolkit/blob/main/docs/%E5%85%AC%E9%96%8B%E9%82%80%E8%AB%8B%E5%89%8D%E5%B0%B1%E7%B7%92%E6%AA%A2%E6%9F%A5.md) — 公開邀請外部作者前的 P0／P1 待辦
 - [外部模組市集架設規劃書](./MARKETPLACE-PLAN.md)
@@ -68,6 +69,8 @@ Each `index.json` entry includes:
 - `signature`／`publicKey`（`reviewed` 必填；ed25519 簽 zip sha256）
 
 ## Author keys (`keys.json`)
+
+> `main` is branch-protected: add/rotate/revoke keys on a branch, push the branch, and merge via a PR with the `validate` check green (see [`docs/投稿快速上手.md`](./docs/投稿快速上手.md)).
 
 Each key record contains `author`, `keyId` (auto-computed from the public key),
 `publicKey` (base64 ed25519 SPKI), `status` (`active`／`revoked`), and optional
@@ -117,11 +120,18 @@ Invited authors sign their own `experimental` submission with their own private 
 node scripts/publish-module.mjs <module path> --skip-commit --status experimental --sign-key <author key>
 ```
 
-After review, a maintainer promotes the status without re-signing or rebuilding (preserves the author signature):
+After review, a maintainer promotes the status without re-signing or rebuilding (preserves the author signature).
+`main` is branch-protected, so do this on a branch and open a PR:
 
 ```bash
-node scripts/promote-module.mjs <moduleId> --status reviewed --push
+git fetch origin pull/<pr-number>/head:review/<moduleId>
+git checkout review/<moduleId>
+node scripts/promote-module.mjs <moduleId> --status reviewed
+git push -u origin review/<moduleId>
+gh pr create --base main --head review/<moduleId> --title "review: promote <moduleId> to reviewed"
 ```
+
+See [`docs/投稿快速上手.md`](./docs/投稿快速上手.md) for the full maintainer branch/PR workflow (keys, reviewed promotion, official releases).
 
 The preflight now enforces:
 

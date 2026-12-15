@@ -56,7 +56,7 @@ function parseArgs(argv) {
           "用法：node scripts/promote-module.mjs <moduleId> --status reviewed|official|experimental [--push] [--skip-commit] [--skip-validate]",
           "",
           "只改 index.json／site/index.json 的 status，保留作者的 signature／publicKey 與 release zip。",
-          "  --push          驗證通過後 commit 並 push",
+          "  --push          驗證通過後 commit 並 push 目前分支（不可在 main 使用；push 後請開 PR 等 CI 綠燈）",
           "  --skip-commit   只寫入檔案不 commit",
           "  --skip-validate 跳過驗證（不建議）",
         ].join("\n")
@@ -131,8 +131,18 @@ function run(command, args, options = {}) {
   return result;
 }
 
+function currentBranch() {
+  return (run("git", ["rev-parse", "--abbrev-ref", "HEAD"]).stdout || "").trim();
+}
+
 function main() {
   const options = parseArgs(process.argv.slice(2));
+  if (options.push && options.commit) {
+    const branch = currentBranch();
+    if (!branch || branch === "main" || branch === "HEAD") {
+      fail("main 受 branch protection 保護，不可直接 push；請在分支上執行（例如 review/<moduleId>），push 分支後開 PR 等 CI 綠燈再合併");
+    }
+  }
   const indexFile = path.join(ROOT, "index.json");
   const siteIndexFile = path.join(ROOT, "site", "index.json");
   const rootRaw = fs.readFileSync(indexFile, "utf-8");
@@ -193,7 +203,7 @@ function main() {
     }
     if (options.push) {
       run("git", ["push"]);
-      console.log("[promote] 已 push。");
+      console.log("[promote] 已 push 分支；請開 PR 並等 CI 綠燈後合併（main 受 branch protection 保護）。");
     }
   } else {
     console.log("[promote] 未 commit（--skip-commit）。");
