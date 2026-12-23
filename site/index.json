@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T23:14:28.232Z",
+  "generatedAt": "2026-12-23T09:17:03.458Z",
   "marketplaceVersion": "1.0.0",
   "modules": [
     {
@@ -56,12 +56,12 @@
       "id": "identityTaxInquiry",
       "name": "註冊身分與財稅查調",
       "description": "每學期註冊身分確認與必要時的財稅查調作業。\n\n【學生端】\n• 於學校開放期間確認本學期註冊身分別（一般生、原住民、低收入戶、中低收入戶、身心障礙等）。\n• 需要財稅查調的身分別，可填寫父／母姓名與身分證字號，供承辦辦理查調。\n• 可先存草稿，確認後在截止前仍可修改；截止後唯讀。\n\n【教職員】\n• 兼導師查看本班註冊身分確認進度與名冊。\n• 具財稅查調權限者可更新查調狀態（待查調／已查調／免查調）與備註。\n\n【管理端】\n• 設定學期開放起訖、身分別選項、需查調身分別、是否必填父母身分證字號與實施說明。\n• 查看全校確認進度與統計，匯出查調名冊（含父母身分證字號）。\n\n【家長端】\n• 家長可唯讀查看子女本學期的註冊身分確認結果（身分證字號遮蔽顯示）。",
-      "version": "0.1.34",
-      "latestVersion": "0.1.34",
+      "version": "0.1.35",
+      "latestVersion": "0.1.35",
       "minHostVersion": "0.558",
       "repoUrl": "https://github.com/takan003/identityTaxInquiry",
-      "downloadUrl": "https://raw.githubusercontent.com/takan003/campus-toolkit-marketplace/main/releases/identityTaxInquiry-0.1.34.zip",
-      "checksumSha256": "4a36fe8d7f8f8b2cd09fcf65687c66f62e3cb703a89129d3c6838185bd4f7d61",
+      "downloadUrl": "https://raw.githubusercontent.com/takan003/campus-toolkit-marketplace/main/releases/identityTaxInquiry-0.1.35.zip",
+      "checksumSha256": "489857b6c7ed35a1e8d8f9afd2d4c993022ad4651e6082bb5b4ce7686b22120e",
       "category": "academics",
       "tags": [
         "註冊身分",
@@ -72,12 +72,12 @@
         "身心障礙"
       ],
       "releaseNotes": [
-        "管理端新增「本次查調對象」：可設全校、年級、班級或個別學生（按需搜尋並快取，不預先讀取全校名冊）；未列入者仍可確認註冊身分，但不列入財稅查調。",
-        "管理頁改為「管理規則／本次查調／管理舊查調」三張卡片，「管理規則」標題套用主題警示色並統一標題字級。",
-        "補強模組測試（查調對象設定、非查調對象免填查調證號）與學生端財稅查調判定。"
+        "修正管理頁標題字級：改用主程式標準 text-base，避免打包後字級異常放大。",
+        "管理頁「本次查調」與「管理舊查調」卡片暫停顯示，改為「發起查調」按鈕與查調條目列表；條目可向下展開編輯本次查調對象、確認開放／截止時間與實施說明，並可刪除、封存。",
+        "新增「查調進度」頁：可依全校／年級／班級檢視確認進度、確認名冊與匯出 CSV；名冊列表遵循省流模式，先顯示 count 摘要，按下顯示列表才載入。"
       ],
       "status": "official",
-      "signature": "EMQEIjbNVU6uAF4YwZtJrSL3JSNp/aeWDJVBYiyxPvWkBVvrGEZnCUxwl+7WQWrO5By4qBVk42ElwamoI7OiAg==",
+      "signature": "gqX2zdqpusEl55ulf6BVrDELyWrzyJGN8CdfZDko7Ygv1TPO6XHfW8sXhyEXQk2IYe8eY1HEejuByKHMGckDDw==",
       "publicKey": "MCowBQYDK2VwAyEA/bIHYBb7hUie/fguMoXJ2vltikMkN+CPIyVZ5UbCwHE="
     }
   ]
