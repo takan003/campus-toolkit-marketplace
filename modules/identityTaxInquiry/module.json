@@ -14,8 +14,8 @@
   "author": {
     "author": "takan003",
     "authorUrl": "https://github.com/takan003",
-    "version": "0.1.40",
-    "releasedAt": "2026-12-23"
+    "version": "0.1.44",
+    "releasedAt": "2026-12-24"
   },
   "provides": { "student": true, "parent": true, "staff": true, "admin": true },
   "managerPermissions": [
@@ -52,6 +52,7 @@
     "identity_tax_inquiry_settings_updated",
     "identity_tax_inquiry_record_saved",
     "identity_tax_inquiry_record_confirmed",
+    "identity_tax_inquiry_record_cleared",
     "identity_tax_inquiry_tax_updated",
     "identity_tax_inquiry_batch_created",
     "identity_tax_inquiry_batch_updated",
@@ -66,6 +67,36 @@
   ],
   "hooks": [],
   "changelog": [
+    {
+      "version": "0.1.44",
+      "releasedAt": "2026-12-24",
+      "notes": [
+        "查調進度的確認名冊新增「清空紀錄」按鈕，管理員可清除個別學生的註冊身分、財稅查調資料與確認狀態，讓學生重新填寫。",
+        "清空紀錄需先確認，完成後寫入稽核紀錄 identity_tax_inquiry_record_cleared。"
+      ]
+    },
+    {
+      "version": "0.1.43",
+      "releasedAt": "2026-12-24",
+      "notes": [
+        "學生端身分別 ? 展開後的優待性質與項目說明區塊，改為類似實施說明的外框樣式；? 圖示本身維持無外框。"
+      ]
+    },
+    {
+      "version": "0.1.42",
+      "releasedAt": "2026-12-24",
+      "notes": [
+        "修正學生端身分別 ? 圖示展開時出現外框的問題。"
+      ]
+    },
+    {
+      "version": "0.1.41",
+      "releasedAt": "2026-12-24",
+      "notes": [
+        "學生端身分別 ? 展開後的優待性質與項目說明，改置於該選項下方整列顯示（? 圖示留在標題列，不在說明區內）。",
+        "未提供的優待性質或項目說明不再顯示「未提供」，只顯示有提供的內容。"
+      ]
+    },
     {
       "version": "0.1.40",
       "releasedAt": "2026-12-23",
