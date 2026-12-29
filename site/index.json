@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T07:06:56.981Z",
+  "generatedAt": "2026-12-29T01:55:12.229Z",
   "marketplaceVersion": "1.0.0",
   "modules": [
     {
@@ -56,12 +56,12 @@
       "id": "identityTaxInquiry",
       "name": "註冊身分與財稅查調",
       "description": "每學期註冊身分確認與必要時的財稅查調作業。\n\n【學生端】\n• 於學校開放期間確認本學期註冊身分別（一般生、原住民、低收入戶、中低收入戶、身心障礙等）。\n• 需要財稅查調的身分別，可填寫父／母姓名與身分證字號，供承辦辦理查調。\n• 可先存草稿，確認後在截止前仍可修改；截止後唯讀。\n\n【教職員】\n• 兼導師查看本班註冊身分確認進度與名冊。\n• 具財稅查調權限者可更新查調狀態（待查調／已查調／免查調）與備註。\n\n【管理端】\n• 設定學期開放起訖、身分別選項、需查調身分別、是否必填父母身分證字號與實施說明。\n• 查看全校確認進度與統計，匯出查調名冊（含父母身分證字號）。\n\n【家長端】\n• 家長可唯讀查看子女本學期的註冊身分確認結果（身分證字號遮蔽顯示）。",
-      "version": "0.1.66",
-      "latestVersion": "0.1.66",
+      "version": "0.1.68",
+      "latestVersion": "0.1.68",
       "minHostVersion": "0.558",
       "repoUrl": "https://github.com/takan003/identityTaxInquiry",
-      "downloadUrl": "https://raw.githubusercontent.com/takan003/campus-toolkit-marketplace/main/releases/identityTaxInquiry-0.1.66.zip",
-      "checksumSha256": "b9f728f02f6d236916bbaa357f0dc53ecb5974e795250371db625fd505f9909b",
+      "downloadUrl": "https://raw.githubusercontent.com/takan003/campus-toolkit-marketplace/main/releases/identityTaxInquiry-0.1.68.zip",
+      "checksumSha256": "c34d75805824afa5b782170683b4f8e21184d93e675937b2fd363cc5f58c9724",
       "category": "academics",
       "tags": [
         "註冊身分",
@@ -72,10 +72,11 @@
         "身心障礙"
       ],
       "releaseNotes": [
-        "教職員查調進度頁套用與教職員頁一致的標準頁面外殼（系統／學校／學期頁首、標題、上下返回功能首頁與登出按鈕、頁尾版權與廣告區）。"
+        "查調條目新增「解封存」功能：已封存的查調可在管理頁恢復為進行中，學生端與管理端可依原設定繼續填寫與編輯。",
+        "修正刪除「舊版查調」條目後下次進入又自動出現的問題：刪除舊版查調條目時同步清除當期舊版設定欄位與紀錄，不再被自動重建。"
       ],
       "status": "official",
-      "signature": "ZRiDcPUuwL3vwxOlo03W0ijyZ2sHyAGqfHpHDughzYL1hGna+VaTOb/dOEvU9V+P9zHJlN30zQMnyCrJcfdRDg==",
+      "signature": "aC9qujiYhGEsDa/xiXtLjiaOvjfoEQRZQ+ZwFvdadtFDHOPoeH3SWPPITj6mKJTTr8CYcyyzS4vfdAS6cfDiBA==",
       "publicKey": "MCowBQYDK2VwAyEA/bIHYBb7hUie/fguMoXJ2vltikMkN+CPIyVZ5UbCwHE="
     }
   ]
